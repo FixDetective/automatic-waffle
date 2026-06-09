@@ -18,3 +18,16 @@ class TestPosts:
         }
         response = session.post(f"{self.URL}/posts", json=payload, headers=headers)
         assert response.status_code == 201
+
+    def test_update_post(self, session):
+        payload = {
+            "id" : 1,
+            "title": "foo",
+            "body": "bar",
+            "userId": 1
+        }
+        headers = {
+            "Content-type": "application/json; charset=UTF-8",
+        }
+        response = session.put(f"{self.URL}/posts/1", json=payload, headers=headers)
+        assert response.status_code == 200
