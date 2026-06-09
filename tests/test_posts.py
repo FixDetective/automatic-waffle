@@ -5,6 +5,10 @@ class TestPosts:
         response = session.get(f"{self.URL}/posts")
         assert response.status_code == 200
 
+    def test_get_post_by_id_return_200(self, session):
+        response = session.get(f"{self.URL}/posts/1")
+        assert response.status_code == 200
+
     def test_create_post(self, session):
         payload = {"title": "foo", "body": "bar", "userId": 1}
         headers = {
