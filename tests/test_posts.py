@@ -1,12 +1,12 @@
 class TestPosts:
     URL = "https://jsonplaceholder.typicode.com/"
 
-    def test_get_all_posts_return_200(self, session):
+    def test_get_all_posts(self, session):
         response = session.get(f"{self.URL}/posts")
         assert response.status_code == 200
 
-    def test_get_post_by_id_return_200(self, session):
-        response = session.get(f"{self.URL}/posts/1")
+    def test_get_post_by_id(self, session):
+        response = session.get(f"{self.URL}/posts/9999")
         assert response.status_code == 200
 
     def test_create_post(self, session):
