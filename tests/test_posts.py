@@ -10,17 +10,23 @@ class TestPosts:
     @pytest.mark.parametrize(
             "post_id, status", 
             [
-                (9999, 404),
+                (9999, 404),    # Несуществующий пост
                 (1, 200),
                 (20, 200),
                 (100, 200),
-                ("abc", 404)
+                ("abc", 404)    # Неверный формат id
             ]
     )
     def test_get_post_by_id(self, session, post_id, status):
         response = session.get(f"{self.URL}/posts/{post_id}")
         assert response.status_code == status
+        data = response.json()
+        if response.status_code == 200:
+            assert all(k in data for k in ("id", "title", "body", "userId"))
+            assert data["id"] == post_id
 
+
+    
     def test_create_post(self, session):
         payload = {"title": "foo", "body": "bar", "userId": 1}
         headers = {
