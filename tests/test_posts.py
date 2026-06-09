@@ -31,3 +31,7 @@ class TestPosts:
         }
         response = session.put(f"{self.URL}/posts/1", json=payload, headers=headers)
         assert response.status_code == 200
+
+    def test_delete_post(self, session):
+        response = session.delete(f"{self.URL}/posts/1")
+        assert response.status_code == 200
