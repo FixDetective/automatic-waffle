@@ -1,3 +1,5 @@
+import pytest
+
 class TestPosts:
     URL = "https://jsonplaceholder.typicode.com/"
 
@@ -5,9 +7,19 @@ class TestPosts:
         response = session.get(f"{self.URL}/posts")
         assert response.status_code == 200
 
-    def test_get_post_by_id(self, session):
-        response = session.get(f"{self.URL}/posts/9999")
-        assert response.status_code == 200
+    @pytest.mark.parametrize(
+            "post_id, status", 
+            [
+                (9999, 404),
+                (1, 200),
+                (20, 200),
+                (100, 200),
+                ("abc", 404)
+            ]
+    )
+    def test_get_post_by_id(self, session, post_id, status):
+        response = session.get(f"{self.URL}/posts/{post_id}")
+        assert response.status_code == status
 
     def test_create_post(self, session):
         payload = {"title": "foo", "body": "bar", "userId": 1}
